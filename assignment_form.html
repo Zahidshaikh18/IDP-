@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ assignment.subject_name }} – {{ assignment.code }} ({{ assignment.title }})</h2>
+<p>Grade: {{ assignment.grade }} | Trimester {{ assignment.trimester }} | AY {{ assignment.academic_year }}</p>
+
+<h5>Assessed Criteria</h5>
+<ul>
+  {% for crit in assignment.selected_criteria %}
+    <li>
+      Criterion {{ crit.letter }} –
+      Strands: {{ ", ".join(crit.strands) if crit.strands else "none specified" }}
+    </li>
+  {% endfor %}
+</ul>
+
+<form method="post" class="card card-body mt-3">
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <label class="form-label">Your Name</label>
+      <input type="text" name="student_name" class="form-control" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Grade</label>
+      <input type="text" name="grade" class="form-control" value="{{ assignment.grade }}" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Achieved Marks</label>
+      <input type="number" step="0.1" name="achieved_marks" class="form-control" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Goal Marks</label>
+      <input type="number" step="0.1" name="goal_marks" class="form-control" required>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Remark / Reflection</label>
+    <textarea name="remark" class="form-control" rows="5" placeholder="Write as much as you want..."></textarea>
+  </div>
+
+  <div class="text-end">
+    <button class="btn btn-success" type="submit">Submit</button>
+  </div>
+</form>
+{% endblock %}

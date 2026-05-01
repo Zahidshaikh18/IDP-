@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-body p-5">
+        <h2 class="text-center mb-4">IDP Portal Login</h2>
+
+        <!-- LOGIN FORM -->
+        <form method="POST" action="{{ url_for('login') }}" id="loginForm">
+          <!-- Role Selection -->
+          <div class="mb-4">
+            <div class="row g-3">
+              <div class="col-4">
+                <input type="radio" class="btn-check" name="role" id="loginRoleTeacher" value="teacher" checked autocomplete="off">
+                <label class="btn btn-outline-primary w-100 py-3 role-selector" for="loginRoleTeacher">
+                  <span class="fw-bold">Teacher</span>
+                </label>
+              </div>
+              <div class="col-4">
+                <input type="radio" class="btn-check" name="role" id="loginRoleStudent" value="student" autocomplete="off">
+                <label class="btn btn-outline-primary w-100 py-3 role-selector" for="loginRoleStudent">
+                  <span class="fw-bold">Student</span>
+                </label>
+              </div>
+              <div class="col-4">
+                <input type="radio" class="btn-check" name="role" id="loginRoleAdmin" value="admin" autocomplete="off">
+                <label class="btn btn-outline-primary w-100 py-3 role-selector" for="loginRoleAdmin">
+                  <span class="fw-bold">Admin</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Email Address</label>
+            <div id="loginTeacherAdminEmailField">
+              <div class="input-group">
+                <input type="text" class="form-control" id="loginEmailUsername" name="email_username"
+                       placeholder="username" required>
+                <span class="input-group-text">@mitgurukul.com</span>
+              </div>
+              <input type="hidden" id="loginEmail" name="email">
+            </div>
+            <div id="loginStudentEmailField" style="display: none;">
+              <input type="email" class="form-control" id="loginStudentEmail" name="student_email"
+                     placeholder="Enter your full email address" required>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-4">
+            <label for="loginPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="loginPassword" name="password"
+                   placeholder="Enter your password" required>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // LOGIN FORM - Handle email fields and clear password when role changes
+  function updateLoginEmailField() {
+    const role = document.querySelector('#loginForm input[name="role"]:checked').value;
+    const teacherAdminField = document.getElementById('loginTeacherAdminEmailField');
+    const studentField = document.getElementById('loginStudentEmailField');
+    const emailUsername = document.getElementById('loginEmailUsername');
+    const studentEmail = document.getElementById('loginStudentEmail');
+    const passwordField = document.getElementById('loginPassword');
+
+    // Clear email and password fields when switching roles
+    emailUsername.value = '';
+    studentEmail.value = '';
+    passwordField.value = '';
+
+    if (role === 'student') {
+      teacherAdminField.style.display = 'none';
+      studentField.style.display = 'block';
+      emailUsername.required = false;
+      studentEmail.required = true;
+    } else {
+      // Teacher or Admin both use @mitgurukul.com
+      teacherAdminField.style.display = 'block';
+      studentField.style.display = 'none';
+      emailUsername.required = true;
+      studentEmail.required = false;
+    }
+  }
+
+  // Update hidden email field before submit
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    const role = document.querySelector('#loginForm input[name="role"]:checked').value;
+    if (role === 'teacher' || role === 'admin') {
+      const username = document.getElementById('loginEmailUsername').value;
+      document.getElementById('loginEmail').value = username + '@mitgurukul.com';
+    } else {
+      const studentEmail = document.getElementById('loginStudentEmail').value;
+      document.getElementById('loginEmail').value = studentEmail;
+    }
+  });
+
+  // Listen to role changes
+  document.querySelectorAll('#loginForm input[name="role"]').forEach((elem) => {
+    elem.addEventListener('change', updateLoginEmailField);
+  });
+
+  // Initialize on page load
+  updateLoginEmailField();
+</script>
+{% endblock %}
+

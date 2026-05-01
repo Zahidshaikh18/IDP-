@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 text-center">
+    <h1 class="mb-4">IDP Plan Portal</h1>
+    <p class="lead">Choose your portal</p>
+    <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-primary btn-lg me-3">Teacher</a>
+    <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-secondary btn-lg">Student</a>
+  </div>
+</div>
+{% endblock %}
